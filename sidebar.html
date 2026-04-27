@@ -1,0 +1,297 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CPI Support Buddy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="assistant">Assistant</button>
+      <button class="tab" data-tab="links">Links</button>
+      <button class="tab" data-tab="tools">Tools</button>
+      <label class="toggle-label">
+        <span>Expert Mode</span>
+        <input type="checkbox" id="testModeToggle" />
+        <span class="toggle-slider"></span>
+      </label>
+    </nav>
+
+    <div id="updateBanner" class="update-banner" style="display:none">
+      A new version is available. <a id="updateLink" href="#" target="_blank">Download from GitHub</a>
+    </div>
+
+    <div id="backdoorPanel" class="backdoor-panel" style="display:none">
+      <div class="backdoor-row">
+        <span class="backdoor-label">Version</span>
+        <span class="backdoor-value" id="backdoorVersion"></span>
+        <a id="checkUpdateLink" href="#" class="backdoor-link" style="margin-left:0">Check for Update</a>
+        <a id="backdoorRepoLink" href="#" target="_blank" class="backdoor-link">GitHub</a>
+      </div>
+      <div class="backdoor-row">
+        <label class="backdoor-toggle-label">
+          <input type="checkbox" id="openForegroundToggle" />
+          <span class="backdoor-toggle-text">Open links in foreground (with focus)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="tab-assistant">
+      <div class="assistant-content">
+        <div class="kba-lookup-bar">
+          <select id="tabUrlSelect" class="tab-url-select">
+            <option value="">-- Select a tab --</option>
+          </select>
+          <button class="kba-btn" id="selectTabBtn" style="display:none">Select</button>
+        </div>
+        <div id="manualInputRow" class="kba-lookup-bar" style="display:none">
+          <span class="manual-sep">Subdomain:</span>
+          <input type="text" id="manualSubdomain" class="manual-input" placeholder="Subdomain" />
+          <span class="manual-sep">DC:</span>
+          <input type="text" id="manualDc" class="manual-input manual-input-dc" placeholder="e.g. EU10" />
+          <button class="kba-btn" id="inspectBtn">Inspect</button>
+        </div>
+        <div id="inspectResult" style="display:none"></div>
+        <div id="assistantTenantDisplay" class="tenant-display" style="display:none">
+          CPI Tenant: <a id="assistantTenantUrl" href="#"></a>
+          <button class="kba-btn" id="launchTenantBtn" style="display:none">Launch</button>
+        </div>
+        <div id="assistantDebugVars" style="display:none"></div>
+        <div id="expertGetSection" style="display:none">
+          <div class="expert-mode-divider">Expert: Fire GET Request</div>
+          <div class="kba-lookup-bar">
+            <input type="text" id="expertGetUrl" class="expert-get-url" placeholder="e.g., https://..." />
+          </div>
+          <div class="kba-lookup-bar">
+            <textarea id="expertGetHeaders" class="expert-get-headers" placeholder="e.g.,&#10;accept: application/json&#10;x-csrf-token: fetch"></textarea>
+          </div>
+          <div class="kba-lookup-bar">
+            <button class="kba-btn" id="expertGetBtn">Fire a GET request in new tab</button>
+          </div>
+          <div class="expert-mode-divider"></div>
+        </div>
+        <div class="action-sections">
+          <div class="action-group" id="assistantActions" style="display:none">
+            <span class="action-group-label">Integration Flows</span>
+            <button class="kba-btn kba-btn-full" id="getAllIFlowsBtn">Get All Deployed iFlows</button>
+          </div>
+          <hr class="action-sep" id="actionSep1" style="display:none" />
+          <div class="action-group" id="msgLogsRow" style="display:none">
+            <span class="action-group-label">Message Logs</span>
+            <div class="action-input-row">
+              <input type="text" id="msgIdInput" class="msg-id-input"
+                     maxlength="40" placeholder="Message ID" />
+              <span class="required-star">*</span>
+              <button class="kba-btn" id="getMsgLogsBtn">Get Message Logs</button>
+            </div>
+          </div>
+          <hr class="action-sep" id="actionSep2" style="display:none" />
+          <div class="action-group" id="ljsTimeRow" style="display:none">
+            <span class="action-group-label">LJS Trace</span>
+            <div class="action-input-row">
+              <input type="date" id="ljsFromDate" />
+              <span class="ljs-time-group">
+                <select id="ljsFromHour" class="ljs-time-sel"></select>
+                <span class="ljs-time-colon">:</span>
+                <select id="ljsFromMin" class="ljs-time-sel"></select>
+              </span>
+              <span class="ljs-window-label">+</span>
+              <select id="ljsWinMinute" class="ljs-time-sel"></select>
+              <span class="ljs-window-label">min</span>
+              <span class="ljs-spacer"></span>
+              <button class="kba-btn" id="getLjsBtn">Get LJS Trace</button>
+            </div>
+            <div class="action-input-row ljs-tz-row">
+              <label class="ljs-utc-label">
+                <input type="checkbox" id="ljsUtcToggle" />
+                <span>UTC</span>
+              </label>
+              <span class="ljs-tz-hint" id="ljsTzHint"></span>
+            </div>
+          </div>
+          <hr class="action-sep" id="actionSep3" style="display:none" />
+          <div class="action-group" id="kibanaRow" style="display:none">
+            <span class="action-group-label">Monitoring Services</span>
+            <div class="action-input-row">
+              <button class="kba-btn" id="kibanaCloudBtn">Kibana CF</button>
+              <button class="kba-btn" id="cloudLoggingBtn" style="display:none">Cloud Logging</button>
+              <button class="kba-btn" id="dynatraceBtn" style="display:none">Dynatrace</button>
+              <button class="kba-btn" id="cfLbLogsBtn" style="display:none">CF LB Logs</button>
+              <button class="kba-btn" id="kibanaNeoBtn">Kibana NEO</button>
+            </div>
+          </div>
+        </div>
+        <div id="assistantOutput" style="display:none"></div>
+        <div id="camSection" class="links-section cam-section">
+          <div class="links-section-title cam-section-title">
+            <span>Necessary CAM Profiles</span>
+            <span class="links-collapse-icon" id="camCollapseIcon">▸</span>
+          </div>
+          <div id="camBody" style="display:none">
+            <div class="cam-title">You should carry these CAM Profiles:</div>
+            <div class="cam-group">
+              <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile=HCP%20HCI%20L1%20Support%20Non-EU">CPI L1</button>
+              <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163E23DBCB1EE8B9CC71F8D42ADC85">CPI PS</button>
+              <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163E81D5301ED9A1EC91F245B80A15">CPI Dynatrace</button>
+              <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163E1DB6BC1ED8B390AA9E338DA0B2">BTP Core</button>
+            </div>
+            <div class="cam-eu-row">
+              <span class="cam-subtitle">And for EU Access:</span>
+              <div class="cam-group">
+                <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163E0F40601EE69AD34ED3C702C5A0">CPI L1 EU</button>
+                <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163EA6D1D21EEB95964F46BA2390D1">CPI Dynatrace EU</button>
+                <button class="cam-btn" data-url="https://cam.int.sap/cam/ui/admin?item=request&profile_uuid=00163E1DB6BC1ED8B3908171DE40C072">BTP Core EU</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expert-mode-divider" style="margin-top: 15px;">Time Zone Converter</div>
+        <div class="action-sections" style="padding: 10px; background: #f4f5f6; border-radius: 8px; border: 1px solid #d8d8d8; margin-top: 5px;">
+          
+          <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 10px;">
+            <div><span style="color:#556b82; font-weight: bold;">Sys:</span> <span id="tzSysTime" style="font-family: monospace; font-weight: bold; color: #0054b6;">--:--:--</span></div>
+            <div><span style="color:#556b82; font-weight: bold;">UTC:</span> <span id="tzUtcTime" style="font-family: monospace; font-weight: bold; color: #0054b6;">--:--:--</span></div>
+          </div>
+
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+             <select id="tzFrom" style="flex:1; font-size: 11px; padding: 4px; border: 1px solid #d8d8d8; border-radius: 4px;"></select>
+             <span style="align-self: center; font-size: 12px; color: #556b82; cursor: pointer;" id="tzSwapBtn" title="Swap">⇄</span>
+             <select id="tzTo" style="flex:1; font-size: 11px; padding: 4px; border: 1px solid #d8d8d8; border-radius: 4px;"></select>
+          </div>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+             <input type="text" id="tzInput" placeholder="Paste date/time..." style="flex:2; font-size: 11px; padding: 6px; border: 1px solid #d8d8d8; border-radius: 4px; outline: none;">
+             <button id="tzConvertBtn" class="kba-btn" style="flex:1;">Convert</button>
+          </div>
+          <div id="tzResult" style="font-size: 12px; color: #107e3e; font-weight: bold; margin-bottom: 12px; word-break: break-all; text-align: center;">Enter date to convert</div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 8px 10px; border-radius: 6px; border: 1px solid #d8d8d8;">
+            <div>
+              <div style="font-size: 12px; font-weight: bold; color: #1d2d3e;">Show UTC Inline <span id="tzInlineBadge" style="font-size:9px; padding:2px 6px; border-radius:10px; background:#f0f2f4; color:#556b82; margin-left:4px;">OFF</span></div>
+              <div style="font-size: 9px; color: #556b82; margin-top:2px;">Target: <select id="tzAnnotTz" style="border:none; background:transparent; font-size:9px; outline:none; font-weight:bold; color:#0070f2;"></select></div>
+            </div>
+            <label class="toggle-label" style="margin:0;">
+              <input type="checkbox" id="tzInlineToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="tab-panel" id="tab-links">
+      <div class="links-content">
+        <div class="kba-lookup-bar">
+          <input id="kbaInput" type="number" min="0" placeholder="KBA / Note number" />
+          <button class="kba-btn" id="kbaSnowBtn">Open in SNOW</button>
+          <button class="kba-btn" id="kbaSapBtn">Open in SAP for Me</button>
+        </div>
+        <div class="kba-lookup-bar">
+          <input id="xsearchInput" type="text" maxlength="200" placeholder="xSearch in incognito. Close that regularly!" />
+          <button class="kba-btn" id="xsearchBtn">xSearch it</button>
+        </div>
+        <div class="kba-lookup-bar">
+          <input id="componentInput" type="text" maxlength="50" placeholder="Component    e.g.: LOD-HCI-PI-RT" />
+          <button class="kba-btn" id="componentRccBtn">RCC</button>
+          <button class="kba-btn" id="componentUi16Btn">UI16</button>
+          <button class="kba-btn" id="componentAcrfBtn">ACRF</button>
+        </div>
+        <div id="incognitoHint" class="incognito-hint" style="display:none">
+          ⚠️ Incognito not enabled for this extension. Fix: <b>chrome://extensions</b> → CPI Support Buddy → Details → <b>Allow in Incognito: ON</b>
+        </div>
+        <div id="linksContent"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-tools">
+      <div class="tools-content">
+        <div class="action-sections">
+          <div class="action-group">
+            <span class="action-group-label">Log Analysis</span>
+            <div class="action-input-row">
+              <button class="kba-btn" id="openLogViewerBtn" data-tooltip="Paste JSON log entries from Logstash / Kibana. Parses fields into a filterable table with configurable hidden columns." data-tooltip-down>Logstash (JSON) Viewer</button>
+            </div>
+            <div id="hiddenColsEditor" class="hidden-cols-editor" style="display:none">
+              <div class="hidden-cols-header">
+                <span>Default Hidden Columns</span>
+                <span class="hidden-cols-hint">Separate by new line &nbsp;·&nbsp; * wildcard &nbsp;·&nbsp; case-insensitive</span>
+              </div>
+              <textarea id="hiddenColsTextarea" class="hidden-cols-textarea"
+                placeholder="Separate by new line, e.g. sap*&#10;x_b3_*&#10;timestamp"
+                spellcheck="false"></textarea>
+              <div class="hidden-cols-actions">
+                <button id="hiddenColsSaveBtn" class="kba-btn">Save</button>
+                <button id="hiddenColsCopyBtn" class="kba-btn">Copy to clipboard</button>
+                <button id="hiddenColsResetBtn" class="kba-btn">Reset to default</button>
+              </div>
+              <div id="hiddenColsStatus" class="hidden-cols-status" style="display:none"></div>
+            </div>
+          </div>
+          <hr class="action-sep" />
+          <div class="action-group">
+            <span class="action-group-label">TLS / Network</span>
+            <div class="action-input-row">
+              <button class="kba-btn" id="sslLabsBtn" data-tooltip="Check a hostname's TLS certificate chain, expiry date, and cipher suite health.">SSL Labs</button>
+              <button class="kba-btn" id="opensslBtn" data-tooltip="Copies a terminal command to fetch and inspect a server's certificate directly. Paste it into your terminal.">OpenSSL command: Copy</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="subnetMaskBtn" data-tooltip="Calculate subnet ranges, broadcast addresses, and host counts from a CIDR block.">Subnet Mask</button>
+              <button class="kba-btn" id="ipLocationBtn" data-tooltip="Look up the geographic location and owner of an IP address.">IP Location</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="sapCertBtn" data-tooltip="Request a certificate signed by SAP's internal Global Root CA.">SAP Cert Signing - SAP Global Root CA</button>
+            </div>
+          </div>
+          <hr class="action-sep" />
+          <div class="action-group">
+            <span class="action-group-label">HTTP</span>
+            <div class="action-input-row">
+              <button class="kba-btn" id="requestCatcherBtn" data-tooltip="Generates a temporary HTTPS endpoint that logs every request it receives. Useful for testing whether CPI can reach an external URL.">Request Catcher</button>
+              <button class="kba-btn" id="httpBinBtn" data-tooltip="A mock HTTP server — returns whichever HTTP status code you specify in the URL (e.g. /status/404). Useful for testing how an iFlow handles error responses.">HTTP Bin</button>
+            </div>
+          </div>
+          <hr class="action-sep" />
+          <div class="action-group">
+            <span class="action-group-label">Converters</span>
+            <div class="action-input-row">
+              <button class="kba-btn" id="jwtSapBtn" data-tooltip="Decodes JWTs using SAP's internal tool. Use this for SAP-issued tokens (e.g. OAuth tokens from SAP BTP).">JWT Decoder (SAP)</button>
+              <button class="kba-btn" id="jwtPublicBtn" data-tooltip="Decodes JWTs using the public jwt.io tool. Use this for non-SAP tokens.">JWT Decoder (Public)</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="xsdToXmlBtn" data-tooltip="Generate a sample XML file from an XSD schema.">XSD to XML</button>
+              <button class="kba-btn" id="xmlToXsdBtn" data-tooltip="Generate an XSD schema from an existing XML file.">XML to XSD</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="jsonToYamlBtn" data-tooltip="Convert JSON to YAML format.">JSON to YAML</button>
+              <button class="kba-btn" id="csvToJsonBtn" data-tooltip="Convert a CSV file to JSON format.">CSV to JSON</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="base64Btn" data-tooltip="Encode text or binary to Base64, or decode Base64 back to plain text.">Base64 Codec</button>
+              <button class="kba-btn" id="xmlValidatorBtn" data-tooltip="Check whether an XML document is well-formed and valid.">XML Validator</button>
+            </div>
+            <div class="action-input-row">
+              <button class="kba-btn" id="epochBtn" data-tooltip="Convert between Unix timestamps and human-readable date/time.">Epoch Time</button>
+              <button class="kba-btn" id="asciiTableBtn" data-tooltip="Reference table of ASCII character codes and their values.">ASCII Table</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="storage.js"></script>
+  <script src="converter-ui.js"></script>
+  <script src="pako.min.js"></script>
+  <script src="ljs.js"></script>
+  <script src="iflows.js"></script>
+  <script src="msglog.js"></script>
+  <script src="assistant-ui.js"></script>
+  <script src="links-ui.js"></script>
+  <script src="tools-ui.js"></script>
+  <script src="timezone-ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

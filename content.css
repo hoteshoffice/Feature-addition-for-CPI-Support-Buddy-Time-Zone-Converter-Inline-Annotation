@@ -1,0 +1,38 @@
+/* ============================================================
+   SAP CPI Timezone Converter — content.css
+   Inline UTC badge styling injected into CPI tenant pages
+   ============================================================ */
+
+.cpi-tz-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82em;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 600;
+  
+  /* Changed to Red styling as requested */
+  color: #d10000 !important; 
+  background: #ffebeb !important; 
+  border: 1px solid #ff9999 !important; 
+  
+  border-radius: 4px;
+  padding: 1px 5px !important;
+  margin-left: 6px !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  cursor: default;
+  transition: background 0.15s, color 0.15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box !important;
+  text-transform: none !important;
+  font-style: normal !important;
+}
+
+.cpi-tz-badge:hover {
+  background: #ffcccc !important;
+  color: #990000 !important;
+}

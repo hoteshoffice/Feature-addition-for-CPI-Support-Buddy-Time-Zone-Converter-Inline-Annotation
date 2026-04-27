@@ -1,0 +1,206 @@
+[
+  {
+    "type": "buttonSection",
+    "section": "Top of mind",
+    "items": [
+      {
+        "text": "Outage Process",
+        "link": "https://sap.sharepoint.com/:p:/r/teams/NWJavaSCPProductFamily/Shared%20Documents/TechSpace%20SAP%20Integration%20Suite/Critical%20issue%20resolution%20-%20TS%20and%20Ops%20Engagement%20Model.pptx?d=wa8cd14a8fd3d48829ee89246b1f09082&csf=1&web=1&e=YcfFfY"
+      },
+	  {
+        "text": "ISDC",
+        "link": "https://isdc-prod.cfapps.eu10-004.hana.ondemand.com/sapcpidevopscfcockpit/index.html"
+      },
+      {
+        "text": "CPI Components",
+        "link": "https://wiki.one.int.sap/wiki/pages/viewpage.action?spaceKey=CPI&title=BCP+Components"
+      },
+      {
+        "text": "CPI CF Components",
+        "link": "https://wiki.wdf.sap.corp/wiki/display/CPI/CPI+MC+Development+Support"
+      },
+      {
+        "text": "Help - CPI",
+        "link": "https://help.sap.com/viewer/product/CLOUD_INTEGRATION/Cloud/en-US"
+      },
+      {
+        "text": "CPI Adapters",
+        "link": "https://help.sap.com/viewer/368c481cd6954bdfa5d0435479fd4eaf/Cloud/en-US/1f066330e8314324bf3ebe3b6adc21b2.html"
+      }
+    ]
+  },
+  {
+    "type": "docSection",
+    "section": "Resource Shortage - Internal Guidelines",
+    "items": [
+      {
+        "text": "Disk - No space left on device",
+        "title": "SAP KBA 3364049 - [Internal] Disk Space Exhaustion on Cloud Integration",
+        "link": "https://me.sap.com/notes/3364049"
+      },
+      {
+        "text": "JMS - Max Transacted Sessions Exceeded",
+        "title": "SAP KBA 3673196 - [Internal] JMS Integration Flows fail with 503: Max Transacted Sessions Exceeded",
+        "link": "https://me.sap.com/notes/3673196"
+      },
+      {
+        "text": "Connection Pool Exhaustion",
+        "title": "[Internal] Wiki - Connection Pool Exhaustion",
+        "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-api-management-mini-security-series/ba-p/13444381"
+      }
+    ]
+  },
+  {
+    "type": "docSection",
+    "section": "Certificates",
+    "items": [
+      {
+        "text": "3193513 - Cert Expiring in STRUST",
+        "title": "SAP KBA ##3193513 - Cloud Integration Certificate Is Expiring in STRUST",
+        "link": "https://me.sap.com/notes/3193513"
+      },
+      {
+        "text": "3711618 - ClientAuth EKU Inbound iSuite",
+        "title": "SAP KBA ##3711618 - Client Authentication EKU Deprecation - Impact to Inbound scenarios to SAP Integration Suite / Cloud Integration / API Management",
+        "link": "https://me.sap.com/notes/3711618"
+      },
+      {
+        "text": "3716130 - ClientAuth EKU Outbound CPI",
+        "title": "SAP KBA ##3716130 - [Cloud Integration] Change in Root Certification Authority for SAP Default Certificate",
+        "link": "https://me.sap.com/notes/3716130"
+      }
+    ]
+  },
+  {
+    "type": "docSection",
+    "section": "Operation Related",
+    "items": [
+      {
+        "text": "2808441 - IP Range",
+        "title": "SAP KBA ##2808441 - IP address allowlist for Cloud Integration",
+        "link": "https://me.sap.com/notes/2808441"
+      },
+      {
+        "text": "Help - IP Range NEO",
+        "title": "SAP Help - Regions and Hosts Available for the Neo Environment",
+        "link": "https://help.sap.com/docs/btp/sap-btp-neo-environment/regions-and-hosts-available-for-neo-environment"
+      },
+      {
+        "text": "Help - IP Range CF",
+        "title": "SAP Help - Regions and API Endpoints Available for the Cloud Foundry Environment",
+        "link": "https://help.sap.com/docs/btp/sap-business-technology-platform/regions-and-api-endpoints-available-for-cloud-foundry-environment"
+      },
+      {
+        "text": "Help - CPI Roles",
+        "title": "SAP Help - Tasks and Permissions",
+        "link": "https://help.sap.com/docs/cloud-integration/sap-cloud-integration/tasks-and-permissions"
+      }
+    ]
+  },
+  {
+    "type": "docSection",
+    "section": "Provisioning / Service Plan",
+    "items": [
+      {
+        "text": "Internal Wiki - Provisioning Error Codes",
+        "title": "[Internal] Wiki - CF Provisioning Application Error Codes",
+        "link": "https://wiki.one.int.sap/wiki/spaces/Avatar/pages/2346200551/CF+provisioning+application+error+codes"
+      },
+      {
+        "text": "2863656 - Service Plans CPI",
+        "title": "SAP KBA ##2863656 - Service Plans for SAP Cloud Integration (CI-PI)",
+        "link": "https://me.sap.com/notes/2863656"
+      },
+	  {
+        "text": "2903776 - Service Plans iSuite",
+        "title": "SAP KBA ##2903776 - SAP Integration Suite – Service Plans, Upgrade Paths, and Regions Availability",
+        "link": "https://me.sap.com/notes/2903776"
+      },
+      {
+        "text": "3188446 - Adapter & Edition",
+        "title": "SAP KBA ##3188446 - SAP Integration Suite Adapters on the SAP Business Accelerator Hub",
+        "link": "https://me.sap.com/notes/3188446"
+      }
+    ]
+  },
+  {
+    "type": "docSection",
+    "section": "Connectivity",
+    "items": [
+      {
+        "text": "2728600 - ICM errors",
+        "title": "SAP KBA ##2728600 - SSSLERR_ when accessing HCI/(S)CPI/NEO/CF servers under *.hana.ondemand.com",
+        "link": "https://me.sap.com/notes/2728600"
+      },
+	  {
+        "text": "2452568 - SCC log",
+        "title": "SAP KBA ##2452568 - Log and Trace files for SAP Cloud Connector",
+        "link": "https://me.sap.com/notes/2452568"
+      },
+      {
+        "text": "3149529 - 401 through SCC",
+        "title": "SAP KBA ##3149529 - 401 error with Cloud Integration receiver adapter going through Cloud connector to on-premise system using basic auth",
+        "link": "https://me.sap.com/notes/3149529"
+      },
+	  {
+        "text": "3581844 - Internal: SFTP errors",
+        "title": "SAP KBA 3581844 - [Internal] Enumeration of Common Connectivity Errors in Cloud Integration to On-Premise SFTP scenario",
+        "link": "https://me.sap.com/notes/3581844"
+      }
+    ]
+  },
+  {
+    "type": "buttonSection",
+    "section": "Metabase",
+    "items": [
+      {
+        "text": "Script search",
+        "link": "https://metabase.ci.only.sap/question/1566"
+      },
+      {
+        "text": "NEO Update History",
+        "link": "https://metabase.ci.only.sap/question/4240-neo-software-update-history-cluster?cluster=gbp139"
+      },
+      {
+        "text": "CF Update History",
+        "link": "https://metabase.ci.only.sap/question/4050"
+      }
+    ]
+  },
+  {
+    "type": "buttonSection",
+    "section": "You'd better know",
+    "items": [
+      {
+        "text": "Workzone: KT Repository",
+        "link": "https://workzone.one.int.sap/site#workzone-home&/groups/bSOH5doqXPiRsudQtTjEA5/content?folder_id=mxxh9eTjqwLH9ip4yC6r34"
+      },
+      {
+        "text": "Workzone: Process related",
+        "link": "https://workzone.one.int.sap/site#workzone-home&/groups/bSOH5doqXPiRsudQtTjEA5/articles"
+      }
+    ]
+  },
+  {
+    "type": "buttonSection",
+    "section": "Test Tenants",
+    "items": [
+      {
+        "text": "isps-2023",
+        "link": "https://isps-2023.it-accd003.cfapps.eu12.hana.ondemand.com/itspaces/shell/discover"
+      },
+	  {
+        "text": "isps-2023 Cockpit",
+        "link": "https://canary.cockpit.btp.int.sap/cockpit/#/globalaccount/8a14e04d-b580-40da-a3ab-b197807eb3b9/subaccount/cdad0ef7-afd3-4d4a-92d9-24316c273c44/subaccountoverview"
+      },
+	  {
+        "text": "t1103",
+        "link": "https://t1103-tmn.hci.int.sap.eu2.hana.ondemand.com/itspaces/shell/monitoring/Overview"
+      },
+      {
+        "text": "t1103 Cockpit",
+        "link": "https://account.int.sap.eu2.hana.ondemand.com/neo/#/globalaccount/8a14e04d-b580-40da-a3ab-b197807eb3b9/neosubaccount/6bda723b-4d02-4b37-932a-ab1427ff2ae2"
+      }
+    ]
+  }
+]

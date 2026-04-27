@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'" />
+  <title>Logstash Viewer</title>
+  <link rel="stylesheet" href="logviewer.css" />
+</head>
+<body>
+
+  <!-- Upload zone (shown on load) -->
+  <div id="uploadZone" class="upload-zone">
+    <div class="upload-box">
+      <p class="upload-title">Logstash (JSON) Viewer</p>
+      <p class="upload-hint">Upload a JSON file exported from Elasticsearch / Logstash.<br>Expected format: <code>{ "hits": { "hits": [ ... ] } }</code></p>
+      <label for="fileInput" class="upload-btn">Choose File</label>
+      <input type="file" id="fileInput" accept=".json,application/json" />
+      <div id="uploadError" class="upload-error" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Viewer (hidden until file is loaded) -->
+  <div id="viewerApp" class="viewer-app" style="display:none">
+
+    <!-- Top toolbar -->
+    <div class="viewer-toolbar">
+      <span id="fileLabel" class="file-label"></span>
+      <span id="rowCount" class="row-count"></span>
+      <button id="reverseOrderBtn" class="toolbar-btn">Oldest First</button>
+      <button id="toggleColumnsBtn" class="toolbar-btn">Columns</button>
+      <button id="resetFileBtn" class="toolbar-btn">Load New File</button>
+    </div>
+
+    <!-- Column manager panel (collapsible) -->
+    <div id="columnPanel" class="column-panel" style="display:none">
+      <div class="column-panel-header">
+        <span>Visible Columns &amp; Order</span>
+        <span class="column-panel-hint">Drag to reorder; checkboxes to show/hide</span>
+      </div>
+      <ul id="columnList" class="column-list"></ul>
+    </div>
+
+    <!-- Table container -->
+    <div class="table-wrapper">
+      <table id="logTable">
+        <thead>
+          <tr id="headerRow"></tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div id="noResults" class="no-results" style="display:none">No rows match the current filters.</div>
+    </div>
+
+    <!-- Pagination bar -->
+    <div class="pagination-bar">
+      <button id="prevPageBtn" class="page-btn">&#8592; Prev</button>
+      <span id="pageInfo" class="page-info"></span>
+      <button id="nextPageBtn" class="page-btn">Next &#8594;</button>
+      <label class="page-size-label">
+        Rows per page:
+        <select id="pageSizeSelect">
+          <option value="100" selected>100</option>
+          <option value="200">200</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+        </select>
+      </label>
+    </div>
+
+  </div>
+
+  <script src="logviewer.js"></script>
+</body>
+</html>

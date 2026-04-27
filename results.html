@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CPI Support Buddy — Results</title>
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; font-size: 13px; margin: 0; background: #f4f4f4; }
+
+    .header {
+      background: #0065C3;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+    }
+    .header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+
+    .toolbar {
+      padding: 7px 12px;
+      background: #fafafa;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar button {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #0065C3;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: #004fa0; }
+    #pauseResumeBtn { background: #f57c00; }
+    #pauseResumeBtn:hover { background: #e65100; }
+    #pauseResumeBtn.btn-paused { background: #4caf50; }
+    #pauseResumeBtn.btn-paused:hover { background: #388e3c; }
+    #cancelBtn { background: #e53935; }
+    #cancelBtn:hover { background: #b71c1c; }
+    .ljs-monitor-btn { background: #4caf50; }
+    .ljs-monitor-btn:hover { background: #388e3c; }
+    #searchInput {
+      padding: 3px 8px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 200px;
+      outline: none;
+    }
+    #searchInput:focus { border-color: #0065C3; }
+    .count-label { font-size: 12px; color: #555; }
+    .tenant-label { font-size: 12px; color: #888; margin-left: auto; }
+
+    #tableWrapper { overflow-y: auto; max-height: calc(100vh - 76px); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead { position: sticky; top: 0; z-index: 1; }
+    th {
+      text-align: left;
+      padding: 7px 10px;
+      background: #eef2f7;
+      border-bottom: 2px solid #c8d0dc;
+      font-weight: 700;
+      color: #333;
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background: #dde4ef; }
+    th .sort-arrow { margin-left: 4px; color: #aaa; font-size: 10px; }
+    th.sort-asc .sort-arrow, th.sort-desc .sort-arrow { color: #0065C3; }
+    td { padding: 6px 10px; border-bottom: 1px solid #ebebeb; vertical-align: top; }
+    tr:hover td { background: #f0f5ff; }
+
+    .num-cell { color: #999; width: 36px; text-align: right; }
+    .endpoints-cell { font-size: 11px; color: #444; white-space: pre-wrap; word-break: break-all; }
+
+    .log-badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .log-info    { background: #e3f2fd; color: #0d47a1; }
+    .log-debug   { background: #f3e5f5; color: #6a1b9a; }
+    .log-warn    { background: #fff8e1; color: #e65100; }
+    .log-error   { background: #ffebee; color: #b71c1c; }
+    .log-off     { background: #f5f5f5; color: #757575; }
+
+    .error-row td { color: #c62828; font-style: italic; }
+
+    /* ── msglog step indicator (spinner + dot) ── */
+    @keyframes cl-spin { to { transform: rotate(360deg); } }
+    .cl-spinner {
+      display: inline-block; width: 10px; height: 10px;
+      border: 2px solid #d0d0d0; border-top-color: #0065C3;
+      border-radius: 50%; animation: cl-spin 0.7s linear infinite;
+      vertical-align: middle; margin-right: 5px; flex-shrink: 0;
+    }
+    .cl-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; vertical-align: middle;
+      margin-right: 5px; flex-shrink: 0;
+    }
+    .cl-dot-ok   { background: #43a047; }
+    .cl-dot-warn { background: #f57c00; }
+    #countLabel  { display: flex; align-items: center; }
+
+    #status { padding: 20px 16px; font-size: 13px; color: #666; }
+
+    #progressBar {
+      height: 4px;
+      background: #e0e0e0;
+      margin: 0 16px 0;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+    #progressFill {
+      height: 100%;
+      width: 0%;
+      background: #0065C3;
+      transition: width 0.3s ease;
+    }
+    #progressLabel {
+      font-size: 11px;
+      color: #888;
+      padding: 3px 16px 6px;
+      display: none;
+    }
+    #textWrapper { overflow-y: auto; max-height: calc(100vh - 76px); }
+    #textContent {
+      margin: 0;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-family: monospace;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #222;
+    }
+    .ljs-oversized-notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      margin: 4px 0;
+      background: #fff3e0;
+      border-left: 3px solid #f57c00;
+      font-size: 11px;
+      font-family: monospace;
+      white-space: normal;
+    }
+    .ljs-dl-link {
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f57c00;
+      color: #fff;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ljs-dl-link:hover { background: #e65100; }
+    #msglogWrapper { overflow-y: auto; max-height: calc(100vh - 76px); padding: 12px 16px; }
+    .msglog-section { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+    .msglog-section-title { padding: 7px 12px; background: #eef2f7; font-weight: 700; font-size: 13px; color: #333; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; }
+    .msglog-title-text { min-width: 185px; }
+    .msglog-title-btn-slot { display: flex; align-items: center; gap: 6px; min-width: 90px; margin-right: 12px; }
+    .msglog-title-link { font-size: 11px; font-weight: 400; color: #0065C3; text-decoration: none; }
+    .msglog-title-link:hover { text-decoration: underline; }
+    .msglog-dl-btn { font-size: 11px; font-weight: 600; padding: 2px 8px; background: #0065C3; color: #fff; border: none; border-radius: 3px; cursor: pointer; }
+    .msglog-dl-btn:hover:not(:disabled) { background: #004fa0; }
+    .msglog-dl-btn:disabled { background: #b0bec5; cursor: default; }
+    .msglog-section-body { padding: 10px 12px; font-size: 12px; }
+    .msglog-placeholder { color: #aaa; font-style: italic; }
+    .msglog-error { color: #c62828; }
+    .msglog-row { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+    .msglog-row:last-child { border-bottom: none; }
+    .msglog-label { flex: 0 0 120px; font-weight: 600; color: #555; }
+    .msglog-value { flex: 1; word-break: break-all; color: #222; }
+    .msglog-value a { color: #0065C3; }
+    .msglog-status-badge { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
+    .msglog-status-ok         { background: #e8f5e9; color: #1b5e20; }
+    .msglog-status-fail       { background: #ffebee; color: #b71c1c; }
+    .msglog-status-processing { background: #e3f2fd; color: #0d47a1; }
+    .msglog-status-retry      { background: #fff8e1; color: #e65100; }
+    .msglog-last-error .msglog-value { color: #c62828; }
+    .msglog-multi-node-warn { display: block; margin-top: 3px; font-size: 11px; color: #e65100; font-style: italic; }
+    .msglog-pre { margin: 8px 0 0; padding: 8px; background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 11px; font-family: monospace; white-space: pre-wrap; word-break: break-all; max-height: 400px; overflow-y: auto; }
+    .ljs-status-notice {
+      padding: 8px 16px;
+      font-size: 12px;
+      background: #fff8e1;
+      border-bottom: 1px solid #ffe082;
+      color: #555;
+      line-height: 1.7;
+    }
+    .ljs-status-notice-done {
+      background: #e8f5e9;
+      border-bottom-color: #a5d6a7;
+    }
+    .ljs-status-notice-error {
+      background: #ffebee;
+      border-bottom-color: #ef9a9a;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Deployed iFlows</h2>
+  </div>
+  <div class="toolbar">
+    <button id="pauseResumeBtn" style="display:none">Pause</button>
+    <button id="cancelBtn" style="display:none">Cancel</button>
+    <input id="searchInput" type="text" placeholder="Filter..." autocomplete="off" />
+    <span class="count-label" id="countLabel"></span>
+    <span class="tenant-label" id="tenantLabel"></span>
+  </div>
+  <div id="status">Waiting for data...</div>
+  <div id="progressBar"><div id="progressFill"></div></div>
+  <div id="progressLabel"></div>
+  <div id="tableWrapper" style="display:none">
+    <table>
+      <thead>
+        <tr>
+          <th class="num-cell">#</th>
+          <th class="sortable" data-col="1">iFlow Name<span class="sort-arrow">↕</span></th>
+          <th class="sortable" data-col="2">Endpoints<span class="sort-arrow">↕</span></th>
+          <th class="sortable" data-col="3">iFlow ID<span class="sort-arrow">↕</span></th>
+          <th class="sortable" data-col="4">Package Name<span class="sort-arrow">↕</span></th>
+          <th class="sortable" data-col="5">Log Level<span class="sort-arrow">↕</span></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <div id="textWrapper" style="display:none">
+    <pre id="textContent"></pre>
+  </div>
+  <div id="msglogWrapper" style="display:none"></div>
+  <script src="results.js"></script>
+</body>
+</html>

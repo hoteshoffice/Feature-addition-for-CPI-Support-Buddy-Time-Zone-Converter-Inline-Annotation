@@ -1,0 +1,5 @@
+.claude/
+*.py
+package.json
+convert-icons.js
+node_modules/
